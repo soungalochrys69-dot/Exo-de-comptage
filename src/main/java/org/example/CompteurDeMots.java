@@ -1,31 +1,43 @@
 package org.example;
 
 import java.util.Scanner;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 public class CompteurDeMots {
     public static void main(String[] args) {
-        // 1. On prépare le scanner pour lire ce que l'utilisateur tape au clavier
-        Scanner clavier = new Scanner(System.in);
+        // Chemin vers le fichier à analyser
+        String fileName = "texte.txt";
+        int totalWords = 0;
 
-        System.out.println("=== Programme de Comptage de Mots ===");
-        System.out.println("Veuillez saisir votre texte ci-dessous (puis appuyez sur Entrée) :");
+        try {
+            // Initialisation du Scanner pour lire le fichier
+            File file = new File(fileName);
+            Scanner fileScanner = new Scanner(file);
 
-        // 2. Le programme s'arrête et attend la saisie de l'utilisateur
-        String saisie = clavier.nextLine();
+            // Boucle de lecture ligne par ligne
+            while (fileScanner.hasNextLine()) {
+                String line = fileScanner.nextLine();
 
-        // 3. On vérifie si la saisie n'est pas vide
-        if (saisie.trim().isEmpty()) {
-            System.out.println("Vous n'avez rien tapé. Nombre de mots : 0");
-        } else {
-            // 4. On découpe la saisie en utilisant l'espace comme délimiteur
-            String[] motsTableau = saisie.split("\\s+");
+                // On évite de compter des lignes vides comme ayant un mot
+                if (!line.trim().isEmpty()) {
+                    // Séparation de la chaîne par l'espace
+                    String[] words = line.trim().split("\\s+");
 
-            // 5. On affiche le résultat basé sur la longueur du tableau
-            int nombreDeMots = motsTableau.length;
-            System.out.println("\nRésultat :");
-            System.out.println("Vous avez saisi " + nombreDeMots + " mot(s).");
+                    // Ajout du nombre de mots de la ligne au total
+                    totalWords += words.length;
+                }
+            }
+
+            // Fermeture du scanner
+            fileScanner.close();
+
+            // Affichage du résultat final
+            System.out.println("Nombre total de mots dans le fichier : " + totalWords);
+
+        } catch (FileNotFoundException e) {
+            System.err.println("Erreur : Le fichier '" + fileName + "' est introuvable.");
         }
-
-        clavier.close();
     }
 }
